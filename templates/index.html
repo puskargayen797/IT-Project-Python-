@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Fine & Due-Date Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <div class="book-icon">📚</div>
+            <p class="eyebrow">SMART LIBRARY TOOL</p>
+            <h1>Library Fine &<br><span>Due-Date Calculator</span></h1>
+            <p class="subtitle">Calculate book due dates and late return fines in seconds.</p>
+        </header>
+
+        <section class="calculator">
+            <div class="section-heading">
+                <div>
+                    <h2>Book return details</h2>
+                    <p>Enter the dates below to calculate the fine.</p>
+                </div>
+                <span class="tag">₹ INR</span>
+            </div>
+
+            <form method="POST">
+                <label for="issue_date">Book issue date</label>
+                <input type="date" id="issue_date" name="issue_date" required
+                       value="{{ request.form.get('issue_date', '') }}">
+
+                <label for="return_date">Actual return date</label>
+                <input type="date" id="return_date" name="return_date" required
+                       value="{{ request.form.get('return_date', '') }}">
+
+                <div class="rules">
+                    <div><span>Loan period</span><strong>{{ loan_period }} days</strong></div>
+                    <div><span>Fine per overdue day</span><strong>₹{{ fine_per_day }}</strong></div>
+                </div>
+
+                <button type="submit">Calculate fine <span>→</span></button>
+            </form>
+
+            {% if error %}
+                <div class="message error">{{ error }}</div>
+            {% endif %}
+
+            {% if result %}
+            <section class="result">
+                <div class="result-top">
+                    <div>
+                        <p class="eyebrow">CALCULATION RESULT</p>
+                        <h2>{{ result.status }}</h2>
+                    </div>
+                    <span class="status {{ 'late' if result.overdue_days > 0 else 'ontime' }}">
+                        {{ 'Late' if result.overdue_days > 0 else 'On time' }}
+                    </span>
+                </div>
+
+                <div class="date-grid">
+                    <div><span>Issue date</span><strong>{{ result.issue_date }}</strong></div>
+                    <div><span>Due date</span><strong>{{ result.due_date }}</strong></div>
+                    <div><span>Return date</span><strong>{{ result.return_date }}</strong></div>
+                    <div><span>Overdue days</span><strong>{{ result.overdue_days }} days</strong></div>
+                </div>
+
+                <div class="fine-total">
+                    <span>Total library fine</span>
+                    <strong>₹{{ "%.2f"|format(result.fine) }}</strong>
+                </div>
+                {% if result.overdue_days == 0 %}
+                    <p class="note">Great! The book was returned within the allowed loan period.</p>
+                {% else %}
+                    <p class="note">Fine = {{ result.overdue_days }} overdue day(s) × ₹{{ fine_per_day }}.</p>
+                {% endif %}
+            </section>
+            {% endif %}
+        </section>
+
+        <footer>
+            <p>LIBRARY MANAGEMENT SYSTEM · FINE & DUE-DATE CALCULATOR</p>
+            <small>Demo project built with Python Flask</small>
+        </footer>
+    </main>
+</body>
+</html>

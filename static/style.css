@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+    --navy: #172554;
+    --blue: #3157d5;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f3f6fc;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #e3eaff 0, transparent 35%), var(--bg);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+}
+.page { width: min(720px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 28px; }
+.hero { text-align: center; margin-bottom: 28px; }
+.book-icon {
+    width: 58px; height: 58px; margin: 0 auto 16px; display: grid; place-items: center;
+    background: white; border-radius: 18px; font-size: 27px;
+    box-shadow: 0 8px 24px #243b7520;
+}
+.eyebrow { color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: 2px; margin: 0 0 10px; }
+h1, h2 { font-family: 'Manrope', sans-serif; }
+h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.12; margin: 0; letter-spacing: -1.8px; }
+h1 span { color: var(--blue); }
+.subtitle { color: var(--muted); margin: 14px 0 0; font-size: 15px; }
+.calculator {
+    background: white; border: 1px solid #e8edf6; border-radius: 22px;
+    padding: clamp(22px, 5vw, 36px); box-shadow: 0 18px 55px #1e3a8a12;
+}
+.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 25px; }
+.section-heading h2 { font-size: 20px; margin: 0 0 5px; }
+.section-heading p { color: var(--muted); font-size: 13px; margin: 0; }
+.tag { background: #eef2ff; color: var(--blue); border-radius: 30px; padding: 7px 12px; font-size: 12px; font-weight: 700; }
+label { display: block; font-size: 13px; font-weight: 700; margin: 17px 0 8px; }
+input {
+    width: 100%; padding: 14px 13px; border: 1px solid var(--line); border-radius: 11px;
+    background: #fbfcff; color: var(--navy); font: inherit; outline: none;
+}
+input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #3157d51a; }
+.rules { display: flex; justify-content: space-between; gap: 12px; padding: 15px; margin: 20px 0; background: #f6f8ff; border-radius: 12px; }
+.rules div { display: flex; flex-direction: column; gap: 5px; }
+.rules span, .date-grid span { color: var(--muted); font-size: 11px; }
+.rules strong { font-size: 13px; }
+button {
+    width: 100%; border: 0; border-radius: 11px; padding: 15px; color: white;
+    background: linear-gradient(100deg, #3157d5, #526fe2); font: 700 15px 'DM Sans', sans-serif;
+    cursor: pointer; box-shadow: 0 8px 18px #3157d533; transition: transform .2s, box-shadow .2s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 11px 22px #3157d544; }
+button span { margin-left: 7px; font-size: 18px; }
+.message { padding: 12px 14px; border-radius: 10px; margin-top: 18px; font-size: 13px; }
+.error { color: #b42318; background: #fff1f0; }
+.result { border-top: 1px solid var(--line); margin-top: 27px; padding-top: 25px; }
+.result-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.result-top h2 { margin: 0; font-size: 20px; }
+.status { font-size: 11px; font-weight: 700; padding: 7px 11px; border-radius: 30px; }
+.ontime { background: #e8f8ef; color: #18794e; }
+.late { background: #fff0e8; color: #b54708; }
+.date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; }
+.date-grid div { display: flex; flex-direction: column; gap: 6px; padding: 13px; background: #f8faff; border-radius: 10px; }
+.date-grid strong { font-size: 13px; }
+.fine-total { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px; background: #172554; color: white; border-radius: 12px; }
+.fine-total span { font-size: 13px; }
+.fine-total strong { font: 800 25px 'Manrope', sans-serif; }
+.note { color: var(--muted); font-size: 12px; margin: 13px 2px 0; }
+footer { text-align: center; padding-top: 25px; color: #64748b; }
+footer p { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; margin: 0 0 6px; }
+footer small { font-size: 11px; }
+@media (max-width: 480px) {
+    .page { padding-top: 30px; }
+    .rules { flex-direction: column; }
+    .date-grid { gap: 9px; }
+    .fine-total { align-items: flex-start; flex-direction: column; }
+}
